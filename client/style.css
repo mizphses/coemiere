@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Meiryo", sans-serif;
+    font-size: 12px;
+    background: #232323;
+    color: #e0e0e0;
+    padding: 12px;
+}
+
+h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.section {
+    margin-bottom: 8px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 3px;
+    margin-top: 8px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 6px 8px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 3px;
+    color: #e0e0e0;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #0078d4;
+}
+
+textarea {
+    resize: vertical;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 12px 0;
+}
+
+.params-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    background: #0078d4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #006abc;
+}
+
+.btn-primary:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 6px;
+    margin-top: 6px;
+    background: #333;
+    color: #ccc;
+    border: 1px solid #555;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #444;
+}
+
+.status {
+    margin-top: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: #4ec9b0;
+    display: none;
+}
+
+.status.show {
+    display: block;
+}
+
+.error {
+    margin-top: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: #f44747;
+    display: none;
+}
+
+.error.show {
+    display: block;
+}
+
+.seq-info {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #888;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CoeMiere - CoeFont TTS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>CoeMiere</h1>
+        <p class="subtitle">CoeFont TTS for Premiere Pro</p>
+
+        <div class="section">
+            <label for="apiKey">Access Key</label>
+            <input type="text" id="apiKey" placeholder="アクセスキー">
+            <label for="apiSecret">Access Secret</label>
+            <input type="password" id="apiSecret" placeholder="アクセスシークレット">
+            <button id="saveCredentials" class="btn-secondary">認証情報を保存</button>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <label for="coefontId">CoeFont ID</label>
+            <input type="text" id="coefontId" placeholder="UUID (例: 2b174967-1a8a-...)">
+
+            <label for="text">テキスト</label>
+            <textarea id="text" rows="4" placeholder="読み上げるテキストを入力..."></textarea>
+
+            <div class="params-grid">
+                <div>
+                    <label for="speed">速度</label>
+                    <input type="number" id="speed" value="1.0" min="0.1" max="10" step="0.1">
+                </div>
+                <div>
+                    <label for="pitch">ピッチ</label>
+                    <input type="number" id="pitch" value="0" min="-3000" max="3000" step="100">
+                </div>
+                <div>
+                    <label for="volume">音量</label>
+                    <input type="number" id="volume" value="1.0" min="0.2" max="2" step="0.1">
+                </div>
+                <div>
+                    <label for="format">形式</label>
+                    <select id="format">
+                        <option value="wav" selected>WAV</option>
+                        <option value="mp3">MP3</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="trackIndex">オーディオトラック</label>
+            <input type="number" id="trackIndex" value="0" min="0" step="1">
+
+            <div id="seqInfo" class="seq-info"></div>
+        </div>
+
+        <button id="generate" class="btn-primary">音声を生成してタイムラインに配置</button>
+
+        <div id="status" class="status"></div>
+        <div id="error" class="error"></div>
+    </div>
+
+    <script src="../libs/CSInterface.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
