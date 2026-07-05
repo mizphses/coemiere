@@ -7,25 +7,57 @@
 </head>
 <body>
     <div id="app">
-        <h1>CoeMiere</h1>
-        <p class="subtitle">CoeFont TTS for Premiere Pro</p>
+        <header>
+            <h1>CoeMiere</h1>
+            <p class="subtitle">CoeFont TTS for Premiere Pro</p>
+        </header>
+
+        <details id="settingsSection">
+            <summary>API設定 <span id="credBadge" class="badge"></span></summary>
+            <div class="section">
+                <label for="apiKey">Access Key</label>
+                <input type="password" id="apiKey" placeholder="アクセスキー" autocomplete="off">
+                <label for="apiSecret">Access Secret</label>
+                <input type="password" id="apiSecret" placeholder="アクセスシークレット" autocomplete="off">
+                <div class="btn-row">
+                    <button id="saveCredentials" class="btn-secondary">保存</button>
+                    <button id="clearCredentials" class="btn-secondary">削除</button>
+                </div>
+                <p class="hint" id="storageHint"></p>
+                <p class="hint">
+                    アクセスキーは
+                    <a href="#" id="apiPageLink">CoeFont アカウントページ</a>
+                    から取得できます。
+                </p>
+            </div>
+        </details>
 
         <div class="section">
-            <label for="apiKey">Access Key</label>
-            <input type="text" id="apiKey" placeholder="アクセスキー">
-            <label for="apiSecret">Access Secret</label>
-            <input type="password" id="apiSecret" placeholder="アクセスシークレット">
-            <button id="saveCredentials" class="btn-secondary">認証情報を保存</button>
-        </div>
+            <label>音声セット</label>
+            <div class="voice-row">
+                <div class="dropdown">
+                    <button type="button" id="voiceDropdownBtn" class="dropdown-btn">
+                        <span id="voiceDropdownLabel">音声セットを選択...</span>
+                        <span class="caret">▾</span>
+                    </button>
+                    <div id="voiceDropdownList" class="dropdown-list" hidden></div>
+                </div>
+                <button id="loadVoices" class="btn-secondary btn-inline"
+                    title="CoeFont APIから利用可能なボイス一覧を取得して音声セットに追加">一覧取得</button>
+            </div>
+            <div id="voiceNameRow" class="inline-name-row" hidden>
+                <input type="text" id="voiceName" placeholder="音声セットの名前" maxlength="40">
+                <button id="confirmVoiceName" class="btn-secondary btn-inline">確定</button>
+                <button id="cancelVoiceName" class="btn-secondary btn-inline">×</button>
+            </div>
 
-        <hr>
-
-        <div class="section">
             <label for="coefontId">CoeFont ID</label>
             <input type="text" id="coefontId" placeholder="UUID (例: 2b174967-1a8a-...)">
+            <p class="hint">音声を生成すると、ボイスと設定が音声セットとして自動保存されます。</p>
 
-            <label for="text">テキスト</label>
-            <textarea id="text" rows="4" placeholder="読み上げるテキストを入力..."></textarea>
+            <label for="text">テキスト <span id="charCount" class="char-count"></span></label>
+            <textarea id="text" rows="4" maxlength="1000"
+                placeholder="読み上げるテキストを入力..."></textarea>
 
             <div class="params-grid">
                 <div>
@@ -49,8 +81,24 @@
                 </div>
             </div>
 
-            <label for="trackIndex">オーディオトラック</label>
-            <input type="number" id="trackIndex" value="0" min="0" step="1">
+            <div class="params-grid">
+                <div>
+                    <label for="trackIndex">オーディオトラック</label>
+                    <select id="trackIndex"></select>
+                </div>
+                <div>
+                    <label for="placeMode">配置モード</label>
+                    <select id="placeMode">
+                        <option value="overwrite" selected>上書き</option>
+                        <option value="insert">挿入（リップル）</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="movePlayhead" checked>
+                配置後に再生ヘッドをクリップ末尾へ移動
+            </label>
 
             <div id="seqInfo" class="seq-info"></div>
         </div>
@@ -62,6 +110,9 @@
     </div>
 
     <script src="../libs/CSInterface.js"></script>
-    <script src="main.js"></script>
+    <script src="js/credentials.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/host.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

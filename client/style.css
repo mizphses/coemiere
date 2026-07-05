@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: "Segoe UI", "Meiryo", sans-serif;
+    font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
     font-size: 12px;
     background: #232323;
     color: #e0e0e0;
@@ -63,16 +63,218 @@ textarea {
     resize: vertical;
 }
 
-hr {
+a {
+    color: #4ea3e0;
+}
+
+details {
+    margin-bottom: 12px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 6px 8px;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: #ccc;
+    user-select: none;
+}
+
+.badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    background: #5a3b3b;
+    color: #f0b0b0;
+}
+
+.badge.ok {
+    background: #2d4a3e;
+    color: #7fd4a8;
+}
+
+.hint {
+    font-size: 10px;
+    color: #888;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.voice-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+}
+
+/* Custom dropdown — native <select> popups don't open reliably in CEP */
+.dropdown {
+    position: relative;
+    min-width: 0;
+}
+
+.dropdown-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 3px;
+    color: #e0e0e0;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.dropdown-btn:focus {
+    outline: none;
+    border-color: #0078d4;
+}
+
+.dropdown-btn > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.caret {
+    color: #888;
+    flex-shrink: 0;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #1a1a1a;
+    border: 1px solid #555;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-list[hidden] {
+    display: none;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: #2d2d2d;
+}
+
+.dropdown-item.selected {
+    background: #123a5c;
+}
+
+.dropdown-item .item-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-item.create-item {
+    color: #4ea3e0;
+}
+
+/* User's own voice sets (created / used / renamed) */
+.dropdown-item.own-item .item-name {
+    color: #8fd8b0;
+}
+
+.dropdown-item.own-item .item-name::before {
+    content: "● ";
+    font-size: 8px;
+    vertical-align: 1px;
+}
+
+.dropdown-group-header {
+    padding: 5px 8px 3px;
+    font-size: 10px;
+    color: #777;
+    background: #222;
+    border-bottom: 1px solid #2a2a2a;
+    position: sticky;
+    top: 0;
+}
+
+.dropdown-item.empty-item {
+    color: #777;
+    cursor: default;
+}
+
+.item-action {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    background: transparent;
     border: none;
-    border-top: 1px solid #333;
-    margin: 12px 0;
+    border-radius: 3px;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.item-action:hover {
+    background: #444;
+    color: #e0e0e0;
+}
+
+.inline-name-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.inline-name-row[hidden] {
+    display: none;
 }
 
 .params-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.char-count {
+    float: right;
+    color: #666;
 }
 
 .btn-primary {
@@ -111,6 +313,18 @@ hr {
 
 .btn-secondary:hover {
     background: #444;
+}
+
+.btn-secondary:disabled {
+    background: #2a2a2a;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.btn-inline {
+    width: auto;
+    margin-top: 0;
+    padding: 6px 12px;
 }
 
 .status {
