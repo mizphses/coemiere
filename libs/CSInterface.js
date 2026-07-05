@@ -43,6 +43,10 @@ CSInterface.prototype.getExtensions = function(extensionIds) {
     return JSON.parse(extensionsStr);
 };
 
+CSInterface.prototype.openURLInDefaultBrowser = function(url) {
+    return window.cep.util.openURLInDefaultBrowser(url);
+};
+
 CSInterface.SYSTEM_PATH = {
     USER_DATA: "userData",
     COMMON_FILES: "commonFiles",

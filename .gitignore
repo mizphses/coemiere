@@ -1,0 +1,11 @@
+build/
+cert/
+*.p12
+*.zxp
+ZXPSignCmd
+ZXPSignCmd.exe
+.DS_Store
+node_modules/
+
+# 別プロジェクトの作業ファイル
+docs/

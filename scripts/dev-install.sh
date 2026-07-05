@@ -1,14 +1,15 @@
 #!/bin/bash
-# CoeMiere - CoeFont TTS for Premiere Pro
-# インストールスクリプト (macOS)
+# CoeMiere - 開発用インストール (macOS)
+# リポジトリを CEP 拡張ディレクトリに symlink し、デバッグモードを有効化します。
+# 一般ユーザーへの配布には scripts/build-zxp.sh で生成した ZXP を使ってください。
 
 set -e
 
 EXTENSION_ID="com.coemiere.coefont-tts"
 EXTENSION_DIR="$HOME/Library/Application Support/Adobe/CEP/extensions/$EXTENSION_ID"
-SOURCE_DIR="$(cd "$(dirname "$0")" && pwd)"
+SOURCE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-echo "=== CoeMiere インストーラー (macOS) ==="
+echo "=== CoeMiere 開発用インストール (macOS) ==="
 echo ""
 
 # CEP デバッグモードを有効化 (署名なし拡張を許可)
@@ -18,24 +19,17 @@ for v in 6 7 8 9 10 11 12 13; do
 done
 echo "      完了"
 
-# シンボリックリンクを作成
-echo "[2/2] 拡張をインストール..."
+echo "[2/2] 拡張を symlink..."
 if [ -L "$EXTENSION_DIR" ]; then
     rm "$EXTENSION_DIR"
 elif [ -d "$EXTENSION_DIR" ]; then
     rm -rf "$EXTENSION_DIR"
 fi
-
 mkdir -p "$(dirname "$EXTENSION_DIR")"
 ln -s "$SOURCE_DIR" "$EXTENSION_DIR"
-echo "      $EXTENSION_DIR"
-echo "      -> $SOURCE_DIR"
+echo "      $EXTENSION_DIR -> $SOURCE_DIR"
 
 echo ""
-echo "=== インストール完了 ==="
-echo ""
+echo "=== 完了 ==="
 echo "Premiere Proを再起動してください。"
 echo "メニュー: ウィンドウ > エクステンション > CoeMiere - CoeFont TTS"
-echo ""
-echo "CoeFont APIのアクセスキーは以下から取得:"
-echo "  https://corporate.coefont.cloud/account/api"
